@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estacionamento</title>
+  <script>
+    if (localStorage.getItem('tema') === 'dark') {
+      document.documentElement.classList.add('dark')
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body id="page-body" class="min-h-screen bg-slate-100 p-8 text-slate-800 transition-colors dark:bg-slate-950 dark:text-slate-100">
+  <div class="max-w-5xl mx-auto">
+    <header class="flex flex-col gap-4 justify-between mb-8 bg-white p-6 rounded-lg shadow-md dark:bg-slate-900 dark:shadow-slate-950/40 md:flex-row md:items-center">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Sistema de Estacionamento</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Cadastro de marcas e modelos</p>
+      </div>
+      <div class="flex gap-3">
+        <button id="btn-theme" type="button" class="px-4 py-2 rounded-md font-semibold transition-colors">Modo claro</button>
+        <button id="btn-logout" class="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600">Sair</button>
+      </div>
+    </header>
+    <div>
+      <div class="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <a href="menu.html" class="inline-flex w-fit items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
+          <span aria-hidden="true">&lt;</span>
+          <span>Voltar ao menu</span>
+        </a>
+        <span class="text-sm text-slate-500 dark:text-slate-400">Gerencie os registros cadastrados</span>
+      </div>
+
+      <h1 class="text-xl font-bold text-gray-700 dark:text-slate-100">Marcas e Modelos</h1>
+
+      <form id="modelo-form" class="bg-white p-6 rounded-lg shadow-md mt-4 mb-6 dark:bg-slate-900 dark:shadow-slate-950/40">
+        <input type="hidden" id="modelo-id">
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="label-form">Marca</label>
+            <input type="text" id="marca" required class="w-full mt-1 p-2 border border-slate-300 rounded-md bg-white text-slate-900 focus:ring-2 focus:ring-blue-400 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+          </div>
+
+          <div>
+            <label class="label-form">Modelo</label>
+            <input type="text" id="descricao" required class="w-full mt-1 p-2 border border-slate-300 rounded-md bg-white text-slate-900 focus:ring-2 focus:ring-blue-400 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-4">
+          <button type="submit" id="btn-salvar" class="bg-blue-600 text-white px-5 py-2 rounded-md hover:bg-blue-700">Incluir</button>
+          <button type="button" id="btn-cancelar" class="bg-slate-500 text-white px-5 py-2 rounded-md hover:bg-slate-600 hidden">Cancelar</button>
+        </div>
+
+        <div id="message" class="mt-4 text-sm hidden"></div>
+      </form>
+
+      <div class="overflow-hidden rounded-lg bg-white shadow-md dark:bg-slate-900 dark:shadow-slate-950/40">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[640px] text-left">
+            <thead class="bg-slate-200 text-xs uppercase tracking-wide text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              <tr>
+                <th class="p-4">Marca</th>
+                <th class="p-4">Modelo</th>
+                <th class="p-4 text-right">Acoes</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-modelos" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/modelo.js"></script>
+</body>
+
+</html>

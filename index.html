@@ -1,16 +1,48 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Estacionamento</title>
-  </head>
-  <body class="bg-yellow-100">
-    <div id="app" class="flex flex-col justify-center items-center bg-slate-100">
-      <h3 class="text-lg text-red-400">Estacionamento</h3> 
-      <p class="mt-2">Bem vindo ao sistema!</p>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estacionamento</title>
+</head>
+
+<body class="bg-yellow-100 h-screen flex items-center justify-center">
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+    <div class="text-center mb-8">
+      <span class="text-5xl">🔑</span>
+      <h1 class="text-2xl font-bold text-slate-800 mt-4">Controle de Acesso</h1>
+      <p class="text-blue-600 "> Entre com as suas credenciais </p>
     </div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+
+    <form id="login-form">
+
+      <div> <!--Email -->
+        <label class="label-form">E-mail</label>
+        <input type="email" id="email" required class="w-full mt-1 mb-3 p-2 border border-slate-400 rounded-md
+           focus:ring-2 focus:ring-blue-400 outline-none" autofocus>
+      </div>
+
+      <div> <!--Senha -->
+        <label class="label-form">Senha</label>
+        <input type="password" id="password" required class="w-full mt-1 mb-2 p-2 border border-slate-400 rounded-md
+           focus:ring-2 focus:ring-blue-400 outline-none">
+      </div>
+      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md mt-2">Acessar o sistema </button>
+    </form>
+    <!--Mensagem-->
+    <div id="message" class="mt-4 text-center text-sm text-red-500 hidden"></div>
+    <p class="mt-6 text-center text-sm text-slate-600">
+      Ainda não tem conta?
+      <a href="./novo.html" class="font-semibold text-blue-600 hover:text-blue-700">Cadastrar Usúario</a>
+    </p>
+
+    <div id="message" class="mt-4 text-center text-sm text-red-500 hidden"></div>
+  </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>

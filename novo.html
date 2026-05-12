@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novo usuario</title>
+</head>
+
+<body class="bg-yellow-100 h-screen flex items-center justify-center">
+  <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+    <div class="text-center mb-8">
+      <span class="text-5xl">+</span>
+      <h1 class="text-2xl font-bold text-slate-800 mt-4">Novo Usuario</h1>
+      <p class="text-blue-600">Cadastre suas credenciais de acesso</p>
+    </div>
+
+    <form id="cadastro-form">
+      <div>
+        <label class="label-form">E-mail</label>
+        <input type="email" id="email" required class="w-full mt-1 mb-3 p-2 border border-slate-400 rounded-md
+           focus:ring-2 focus:ring-blue-400 outline-none" autofocus>
+      </div>
+
+      <div>
+        <label class="label-form">Senha</label>
+        <input type="password" id="password" required minlength="6" class="w-full mt-1 mb-3 p-2 border border-slate-400 rounded-md
+           focus:ring-2 focus:ring-blue-400 outline-none">
+      </div>
+
+      <div>
+        <label class="label-form">Confirmar senha</label>
+        <input type="password" id="confirm-password" required minlength="6" class="w-full mt-1 mb-2 p-2 border border-slate-400 rounded-md
+           focus:ring-2 focus:ring-blue-400 outline-none">
+      </div>
+
+      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md mt-2">Cadastrar usuario</button>
+    </form>
+
+    <div id="message" class="mt-4 text-center text-sm hidden"></div>
+
+    <p class="mt-6 text-center text-sm text-slate-600">
+      Ja tem conta?
+      <a href="./index.html" class="font-semibold text-blue-600 hover:text-blue-700">Entrar no sistema</a>
+    </p>
+  </div>
+
+  <script type="module" src="/src/novo.js"></script>
+</body>
+
+</html>
